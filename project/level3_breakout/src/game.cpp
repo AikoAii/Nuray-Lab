@@ -105,7 +105,8 @@ void ResetBricks(std::vector<Brick> &bricks) {
 
 // COLLISION & SCORE
 bool CollisionBallPaddle(Ball &ball, Paddle &paddle) {
-  Rectangle ballRect = {ball.position.x, ball.position.y, ball.radius * 2,
+  Rectangle ballRect = {ball.position.x - ball.radius,
+                        ball.position.y - ball.radius, ball.radius * 2,
                         ball.radius * 2};
 
   if (CheckCollisionRecs(ballRect, paddle.rect) && ball.velocity.y > 0) {
